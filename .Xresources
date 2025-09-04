@@ -1,0 +1,3 @@
+XTerm*bellIsUrgent:  true
+XTerm*visualBell: false
+XTerm.vt100.bellIsUrgent: true

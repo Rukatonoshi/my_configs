@@ -1,0 +1,90 @@
+-- Conky, a system monitor https://github.com/brndnmtthws/conky
+--
+-- This configuration file is Lua code. You can write code in here, and it will
+-- execute when Conky loads. You can use it to generate your own advanced
+-- configurations.
+--
+-- Try this (remove the `--`):
+--
+--   print("Loading Conky config")
+--
+-- For more on Lua, see:
+-- https://www.lua.org/pil/contents.html
+--
+-- Conky Lua API: https://conky.cc/lua
+
+-- Configuration settings: https://conky.cc/config_settings
+conky.config = {
+    alignment = 'top_left',
+    background = true,
+    border_width = 0,
+    border_inner_margin = 6,
+    cpu_avg_samples = 2,
+    default_color = '#eeeeee',
+    color1 = 'e0ffff',
+    color2 = '7affff',
+    default_outline_color = 'white',
+    default_shade_color = '#999999',
+    double_buffer = true,
+    draw_borders = false,
+    draw_graph_borders = false,
+    draw_outline = false,
+    draw_shades = false,
+    extra_newline = false,
+    font = 'DejaVu Sans Mono:size=12',
+    gap_x = 72,
+    gap_y = 72,
+    minimum_height = 240,
+    minimum_width = 150,
+    net_avg_samples = 2,
+    no_buffers = true,
+    out_to_console = false,
+    out_to_stderr = false,
+    out_to_x = true,
+    own_window = true,
+    own_window_colour = '#111111',
+    own_window_transparent = false,
+    own_window_argb_visual = true,
+    own_window_argb_value = 96,
+    own_window_class = 'Conky',
+    own_window_type = 'override',
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+    show_graph_range = false,
+    show_graph_scale = false,
+    stippled_borders = 0,
+    update_interval = 1,
+    uppercase = false,
+    use_spacer = 'none',
+    use_xft = true,
+}
+
+-- Variables: https://conky.cc/variables
+conky.text = [[
+${font Marske:pixelsize=18}$alignc$sysname ${font}
+${color 7affff}$alignc$kernel
+${color grey}Uptime$alignr$color $uptime
+
+${color grey}RAM:$color $mem/$memmax $memperc% 
+${membar 4 }
+
+${color grey}Net: ${downspeedf wlp0s20f3} ${alignr}${downspeedgraph wlp0s20f3 10, 96 7affff BEBEBE -t -l}
+
+${color grey}CPU   ${cpubar cpu1 4, 16} ${cpubar cpu2 4, 16} ${cpubar cpu3 4, 16} ${cpubar cpu4 4, 16} ${cpubar cpu5 4, 16} ${cpubar cpu6 4, 16} ${cpubar cpu7 4, 16} ${cpubar cpu8 4, 16} 
+${color grey}Load $color $cpu% 
+${color grey}Freq $color $freq MHz
+${color grey}Temp  +$color${acpitemp} °C
+
+${color white}Name                CPU%   MEM%
+${color lightgrey}${top name 1}  ${top cpu 1} ${top mem 1}
+${color lightgrey}${top name 2}  ${top cpu 2} ${top mem 2}
+${color lightgrey}${top name 3}  ${top cpu 3} ${top mem 3}
+${color lightgrey}${top name 4}  ${top cpu 4} ${top mem 4}
+
+${color white}File systems:
+/     $color${fs_used /}/${fs_size /} ${fs_bar 4 /}
+${color 7affff}/swap${color 7affff} $swap/$swapmax ${swapbar 4}
+/home $color${fs_used /home}/${fs_size /home} ${fs_bar 4 /home}
+
+${color 999999}${font Marske:pixelsize=36}$alignc${time %d  %m  %Y}
+${color 7affff}${font Marske:pixelsize=36}      ${time %H %M }${font Marske:pixelsize=20}${time %S}
+]];

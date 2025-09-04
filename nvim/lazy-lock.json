@@ -1,0 +1,8 @@
+{
+  "chadtree": { "branch": "chad", "commit": "bc34bbf898c5832fae1390c963365be5f71bb152" },
+  "evergarden": { "branch": "mega", "commit": "27d2c7a1182f08ea17fd86b24c9833040373e89b" },
+  "indent-blankline.nvim": { "branch": "master", "commit": "005b56001b2cb30bfa61b7986bc50657816ba4ba" },
+  "kanagawa.nvim": { "branch": "master", "commit": "debe91547d7fb1eef34ce26a5106f277fbfdd109" },
+  "lazy.nvim": { "branch": "main", "commit": "6c3bda4aca61a13a9c63f1c1d1b16b9d3be90d7a" },
+  "nvim-treesitter": { "branch": "master", "commit": "42fc28ba918343ebfd5565147a42a26580579482" }
+}
